@@ -51,6 +51,23 @@ app.use(
   }),
 );
 
+// Simple auth verification middleware (expects Bearer JWT)
+function verifyAuth(req: express.Request, res: express.Response, next: express.NextFunction) {
+  const auth = req.headers.authorization || req.headers.Authorization;
+  if (!auth || Array.isArray(auth)) return res.status(401).json({ message: 'Missing Authorization header' });
+  const match = String(auth).match(/^Bearer\s+(.+)$/i);
+  if (!match) return res.status(401).json({ message: 'Invalid Authorization header format' });
+  const token = match[1];
+  try {
+    const payload = jwt.verify(token, process.env.JWT_SECRET || 'dev-secret') as Record<string, unknown>;
+    // attach to request for handlers if needed
+    (req as any).user = payload;
+    return next();
+  } catch (err) {
+    return res.status(401).json({ message: 'Invalid token' });
+  }
+}
+
 // Simple health check
 app.get('/api/health', (_req: express.Request, res: express.Response) => {
   res.json({ status: 'ok' });
@@ -108,6 +125,28 @@ app.post('/api/orders', (req: express.Request, res: express.Response) => {
 
 app.get('/api/orders', (_req: express.Request, res: express.Response) => {
   res.json([{ id: 'order_1', total: 1999 }]);
+});
+
+// Patch order status (accept both /orders/:id/status and /api/orders/:id/status)
+app.patch('/orders/:orderId/status', verifyAuth, (req: express.Request, res: express.Response) => {
+  const { orderId } = req.params as { orderId: string };
+  const { status } = req.body as { status?: string };
+  if (!status) return res.status(400).json({ message: 'Missing status' });
+  // Mock update: return updated order object
+  return res.json({
+    id: orderId,
+    status,
+  });
+});
+
+app.patch('/api/orders/:orderId/status', verifyAuth, (req: express.Request, res: express.Response) => {
+  const { orderId } = req.params as { orderId: string };
+  const { status } = req.body as { status?: string };
+  if (!status) return res.status(400).json({ message: 'Missing status' });
+  return res.json({
+    id: orderId,
+    status,
+  });
 });
 
 // Auth register & logout (mock)
@@ -196,6 +235,38 @@ app.post('/api/payment/callback', async (req: express.Request, res: express.Resp
     console.error('payment callback error', err);
     return res.status(500).json({ message: 'Internal server error' });
   }
+});
+
+// --- Compatibility endpoints for frontend (legacy paths) ---
+// Create payment (frontend calls /payments)
+app.post('/payments', (req: express.Request, res: express.Response) => {
+  const { orderId, method } = req.body as { orderId?: string; method?: string };
+  if (!orderId || !method) return res.status(400).json({ message: 'orderId and method are required' });
+  const paymentNo = `pay_${Date.now()}`;
+  // Mock payment URL (could redirect to frontend or external gateway)
+  const paymentUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payments/redirect/${paymentNo}`;
+  return res.json({ paymentUrl, paymentNo });
+});
+
+// Payment status (frontend calls /payments/:paymentNo/status)
+app.get('/payments/:paymentNo/status', (req: express.Request, res: express.Response) => {
+  const { paymentNo } = req.params as { paymentNo: string };
+  // Mock status always pending (could be extended)
+  return res.json({ status: 'pending', message: 'Mock status' });
+});
+
+// Protect api/payments endpoints with auth
+app.post('/api/payments', verifyAuth, (req: express.Request, res: express.Response) => {
+  const { orderId, method } = req.body as { orderId?: string; method?: string };
+  if (!orderId || !method) return res.status(400).json({ message: 'orderId and method are required' });
+  const paymentNo = `pay_${Date.now()}`;
+  const paymentUrl = `${process.env.FRONTEND_URL || 'http://localhost:3000'}/payments/redirect/${paymentNo}`;
+  return res.json({ paymentUrl, paymentNo });
+});
+
+app.get('/api/payments/:paymentNo/status', verifyAuth, (req: express.Request, res: express.Response) => {
+  const { paymentNo } = req.params as { paymentNo: string };
+  return res.json({ status: 'pending', message: 'Mock status' });
 });
 
 if (process.env.NODE_ENV !== 'test') {

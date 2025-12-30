@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { api } from '@/services/api';
-import type { ProductQueryDTO } from 'shared/types/api';
+import type { ProductQueryDTO } from 'shared/types';
 
 interface ProductState {
   list: any[];

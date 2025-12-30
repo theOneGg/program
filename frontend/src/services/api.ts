@@ -1,6 +1,5 @@
 import axios from 'axios';
-import type { LoginDTO, RegisterDTO } from 'shared/types/auth';
-import type { UpdateUserDTO, ProductQueryDTO, CreateOrderDTO, OrderQueryDTO } from 'shared/types/api';
+import type { LoginDTO, RegisterDTO, UpdateUserDTO, ProductQueryDTO, CreateOrderDTO, OrderQueryDTO } from 'shared/types';
 
 // 添加类型定义
 interface ApiEndpoints {

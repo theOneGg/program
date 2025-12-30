@@ -19,19 +19,19 @@ export interface RefundResult {
 export const refundService = {
   // 申请退款
   create: async (params: RefundParams): Promise<RefundResult> => {
-    const response = await request.post('/payments/refund', params);
+    const response = await request.post('/api/payments/refund', params);
     return response.data;
   },
 
   // 查询退款状态
   getStatus: async (refundId: string): Promise<RefundResult> => {
-    const response = await request.get(`/payments/refund/${refundId}/status`);
+    const response = await request.get(`/api/payments/refund/${refundId}/status`);
     return response.data;
   },
 
   // 获取退款记录
   getList: async (orderId: string): Promise<RefundResult[]> => {
-    const response = await request.get(`/payments/refund/list`, {
+    const response = await request.get(`/api/payments/refund/list`, {
       params: { orderId }
     });
     return response.data;

@@ -19,7 +19,7 @@ interface WechatPayResult {
 export const wechatPayService = {
   // 创建支付订单
   createOrder: async (params: WechatPayParams) => {
-    const response = await request.post('/payments/wechat/create', params);
+    const response = await request.post('/api/payments/wechat/create', params);
     return response.data;
   },
 
@@ -28,37 +28,37 @@ export const wechatPayService = {
     if (!params.openId) {
       throw new Error('OpenID is required for JSAPI payment');
     }
-    const response = await request.post('/payments/wechat/jsapi', params);
+    const response = await request.post('/api/payments/wechat/jsapi', params);
     return response.data;
   },
 
   // H5支付
   h5Pay: async (params: WechatPayParams) => {
-    const response = await request.post('/payments/wechat/h5', params);
+    const response = await request.post('/api/payments/wechat/h5', params);
     return response.data;
   },
 
   // 扫码支付
   nativePay: async (params: WechatPayParams) => {
-    const response = await request.post('/payments/wechat/native', params);
+    const response = await request.post('/api/payments/wechat/native', params);
     return response.data;
   },
 
   // 查询订单
   queryOrder: async (orderId: string) => {
-    const response = await request.get(`/payments/wechat/query/${orderId}`);
+    const response = await request.get(`/api/payments/wechat/query/${orderId}`);
     return response.data;
   },
 
   // 关闭订单
   closeOrder: async (orderId: string) => {
-    const response = await request.post(`/payments/wechat/close/${orderId}`);
+    const response = await request.post(`/api/payments/wechat/close/${orderId}`);
     return response.data;
   },
 
   // 申请退款
   refund: async (orderId: string, amount: number, reason: string) => {
-    const response = await request.post(`/payments/wechat/refund`, {
+    const response = await request.post(`/api/payments/wechat/refund`, {
       orderId,
       amount,
       reason

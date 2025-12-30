@@ -1,6 +1,6 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 import { api } from '@/services/api';
-import type { CreateOrderDTO, OrderQueryDTO } from 'shared/types/api';
+import type { CreateOrderDTO, OrderQueryDTO } from 'shared/types';
 import { request } from '@/services/api';
 
 interface OrderState {

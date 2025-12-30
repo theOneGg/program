@@ -18,43 +18,43 @@ interface AlipayResult {
 export const alipayService = {
   // 手机网站支付
   wapPay: async (params: AlipayParams): Promise<AlipayResult> => {
-    const response = await request.post('/payments/alipay/wap', params);
+    const response = await request.post('/api/payments/alipay/wap', params);
     return response.data;
   },
 
   // 电脑网站支付
   webPay: async (params: AlipayParams): Promise<AlipayResult> => {
-    const response = await request.post('/payments/alipay/web', params);
+    const response = await request.post('/api/payments/alipay/web', params);
     return response.data;
   },
 
   // APP支付
   appPay: async (params: AlipayParams): Promise<AlipayResult> => {
-    const response = await request.post('/payments/alipay/app', params);
+    const response = await request.post('/api/payments/alipay/app', params);
     return response.data;
   },
 
   // 当面付
   facePay: async (params: AlipayParams): Promise<AlipayResult> => {
-    const response = await request.post('/payments/alipay/face', params);
+    const response = await request.post('/api/payments/alipay/face', params);
     return response.data;
   },
 
   // 查询订单
   queryOrder: async (orderId: string) => {
-    const response = await request.get(`/payments/alipay/query/${orderId}`);
+    const response = await request.get(`/api/payments/alipay/query/${orderId}`);
     return response.data;
   },
 
   // 关闭订单
   closeOrder: async (orderId: string) => {
-    const response = await request.post(`/payments/alipay/close/${orderId}`);
+    const response = await request.post(`/api/payments/alipay/close/${orderId}`);
     return response.data;
   },
 
   // 申请退款
   refund: async (orderId: string, amount: number, reason: string) => {
-    const response = await request.post('/payments/alipay/refund', {
+    const response = await request.post('/api/payments/alipay/refund', {
       orderId,
       amount,
       reason

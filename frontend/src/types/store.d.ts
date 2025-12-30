@@ -1,1 +1,1 @@
-export * from '../../../shared/types/store';
+export * from 'shared/types';

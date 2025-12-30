@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-import type { LoginDTO } from 'shared/types/auth';
+import type { LoginDTO } from 'shared/types';
 import { api } from '@/services/api';
 
 interface UserState {

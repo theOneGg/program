@@ -36,7 +36,7 @@ export const paymentStatsService = {
     endDate: string;
     payMethod?: 'alipay' | 'wechat';
   }): Promise<PaymentStats> => {
-    const response = await request.get('/payments/statistics', { params });
+    const response = await request.get('/api/payments/statistics', { params });
     return response.data;
   },
 
@@ -46,7 +46,7 @@ export const paymentStatsService = {
     endDate: string;
     payMethod?: 'alipay' | 'wechat';
   }): Promise<PaymentTrend[]> => {
-    const response = await request.get('/payments/trends', { params });
+    const response = await request.get('/api/payments/trends', { params });
     return response.data;
   },
 
@@ -55,7 +55,7 @@ export const paymentStatsService = {
     startDate: string;
     endDate: string;
   }) => {
-    const response = await request.get('/payments/method-distribution', { params });
+    const response = await request.get('/api/payments/method-distribution', { params });
     return response.data;
   },
 
@@ -65,7 +65,7 @@ export const paymentStatsService = {
     endDate: string;
     payMethod?: 'alipay' | 'wechat';
   }): Promise<PaymentStats['refundStats']> => {
-    const response = await request.get('/payments/refund-statistics', { params });
+    const response = await request.get('/api/payments/refund-statistics', { params });
     return response.data;
   },
 
@@ -74,7 +74,7 @@ export const paymentStatsService = {
     startDate: string;
     endDate: string;
   }): Promise<PaymentStats['refundReasons']> => {
-    const response = await request.get('/payments/refund-reasons', { params });
+    const response = await request.get('/api/payments/refund-reasons', { params });
     return response.data;
   }
 }; 

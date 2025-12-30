@@ -18,13 +18,13 @@ export interface PaymentStatus {
 export const paymentService = {
   // 创建支付订单
   create: async (data: CreatePaymentDTO): Promise<PaymentResult> => {
-    const response = await request.post('/payments', data);
+    const response = await request.post('/api/payments', data);
     return response.data;
   },
 
   // 查询支付状态
   getStatus: async (paymentNo: string): Promise<PaymentStatus> => {
-    const response = await request.get(`/payments/${paymentNo}/status`);
+    const response = await request.get(`/api/payments/${paymentNo}/status`);
     return response.data;
   }
 }; 
