@@ -1,0 +1,25 @@
+{
+  "refund": {
+    "title": "退款统计",
+    "stats": {
+      "totalAmount": "退款总金额",
+      "successRate": "退款成功率",
+      "avgTime": "平均处理时间",
+      "pending": "待处理退款"
+    },
+    "chart": {
+      "reasonTitle": "退款原因分布",
+      "trendTitle": "退款金额趋势"
+    },
+    "table": {
+      "reason": "退款原因",
+      "count": "退款笔数",
+      "amount": "退款金额"
+    },
+    "error": {
+      "loadFailed": "加载失败",
+      "retry": "重试",
+      "noPermission": "无权访问"
+    }
+  }
+} 

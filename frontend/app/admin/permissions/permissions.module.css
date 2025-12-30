@@ -1,0 +1,13 @@
+.container {
+  padding: 24px;
+}
+
+.container h1 {
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.card {
+  background: white;
+  border-radius: 8px;
+} 

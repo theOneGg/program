@@ -1,0 +1,25 @@
+.container {
+  padding: 24px;
+}
+
+.container h1 {
+  margin-bottom: 24px;
+  font-size: 24px;
+}
+
+.dateFilter {
+  margin-bottom: 24px;
+}
+
+.charts {
+  margin-top: 24px;
+}
+
+.charts :global(.ant-card) {
+  height: 100%;
+}
+
+.charts :global(.ant-card-head) {
+  background-color: #fafafa;
+  border-bottom: 1px solid #f0f0f0;
+} 

@@ -1,0 +1,68 @@
+// 淡入淡出
+@keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  
+  @keyframes fadeOut {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+  
+  // 滑动
+  @keyframes slideIn {
+    from {
+      transform: translateY(100%);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+  
+  @keyframes slideOut {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+  
+  // 缩放
+  @keyframes zoomIn {
+    from {
+      transform: scale(0);
+    }
+    to {
+      transform: scale(1);
+    }
+  }
+  
+  // 动画类
+  .fade-enter {
+    animation: fadeIn 0.3s ease-in-out;
+  }
+  
+  .fade-exit {
+    animation: fadeOut 0.3s ease-in-out;
+  }
+  
+  .slide-enter {
+    animation: slideIn 0.3s ease-in-out;
+  }
+  
+  .slide-exit {
+    animation: slideOut 0.3s ease-in-out;
+  }
+  
+  .zoom-enter {
+    animation: zoomIn 0.3s ease-in-out;
+  }

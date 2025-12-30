@@ -1,0 +1,61 @@
+.container {
+  min-height: 100vh;
+  background-color: #f5f5f5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.successBox {
+  width: 100%;
+  max-width: 500px;
+  background: white;
+  border-radius: 8px;
+  padding: 32px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.icon {
+  color: #52c41a;
+  margin-bottom: 16px;
+}
+
+h1 {
+  font-size: 24px;
+  color: #52c41a;
+  margin-bottom: 24px;
+}
+
+.info {
+  text-align: left;
+  margin: 24px 0;
+  padding: 16px;
+  background: #f9f9f9;
+  border-radius: 4px;
+}
+
+.item {
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  
+  .label {
+    color: #666;
+    width: 100px;
+  }
+
+  .amount {
+    color: $error-color;
+    font-size: 18px;
+    font-weight: 500;
+  }
+}
+
+.actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 24px;
+} 

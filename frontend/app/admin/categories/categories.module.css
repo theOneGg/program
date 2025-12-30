@@ -1,0 +1,39 @@
+.container {
+  padding: 24px;
+  background: #fff;
+  border-radius: 2px;
+}
+
+.header {
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dragHandle {
+  cursor: move;
+  color: #999;
+  transition: color 0.3s;
+}
+
+.dragHandle:hover {
+  color: #666;
+}
+
+.draggingRow {
+  background: #fafafa;
+  border: 1px dashed #ccc;
+}
+
+.filters {
+  margin-bottom: 16px;
+}
+
+.stats {
+  margin-bottom: 24px;
+}
+
+.charts {
+  margin-bottom: 24px;
+} 

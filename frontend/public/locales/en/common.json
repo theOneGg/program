@@ -1,0 +1,25 @@
+{
+  "refund": {
+    "title": "Refund Statistics",
+    "stats": {
+      "totalAmount": "Total Refund Amount",
+      "successRate": "Success Rate",
+      "avgTime": "Average Processing Time",
+      "pending": "Pending Refunds"
+    },
+    "chart": {
+      "reasonTitle": "Refund Reasons",
+      "trendTitle": "Refund Trend"
+    },
+    "table": {
+      "reason": "Reason",
+      "count": "Count",
+      "amount": "Amount"
+    },
+    "error": {
+      "loadFailed": "Load Failed",
+      "retry": "Retry",
+      "noPermission": "No Permission"
+    }
+  }
+} 

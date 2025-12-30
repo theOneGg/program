@@ -1,0 +1,76 @@
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+@import 'animations';
+
+// 全局容器类
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 $spacing-md;
+
+  @include responsive(sm) {
+    padding: 0 $spacing-lg;
+  }
+}
+
+// 全局按钮样式
+.btn {
+  @include flex(row, center, center);
+  padding: $spacing-sm $spacing-md;
+  border-radius: $border-radius-md;
+  font-size: $font-size-md;
+  font-weight: $font-weight-medium;
+  cursor: pointer;
+  @include transition;
+
+  &-primary {
+    background-color: $primary-color;
+    color: $text-color-inverse;
+
+    &:hover {
+      background-color: $primary-color-light;
+    }
+  }
+
+  &-secondary {
+    border: 1px solid $primary-color;
+    color: $primary-color;
+
+    &:hover {
+      background-color: rgba($primary-color, 0.1);
+    }
+  }
+}
+
+// 全局卡片样式
+.card {
+  background-color: white;
+  border-radius: $border-radius-lg;
+  padding: $spacing-lg;
+  @include box-shadow('md');
+}
+
+// 全局表单样式
+.form-group {
+  margin-bottom: $spacing-md;
+
+  label {
+    display: block;
+    margin-bottom: $spacing-xs;
+    color: $text-color-secondary;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: $spacing-sm;
+    border: 1px solid $border-color;
+    border-radius: $border-radius-md;
+    @include transition;
+
+    &:focus {
+      border-color: $primary-color;
+    }
+  }
+}
